@@ -4,7 +4,9 @@ venv/
 env/
 ENV/
 /media
-/db.sqlite3
+
+*.sqlite3
+db.sqlite3
 # Python
 __pycache__/
 *.py[cod]
