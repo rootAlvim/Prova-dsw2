@@ -132,4 +132,4 @@ MAILERS = {
 
 LOGIN_REDIRECT_URL = 'projetos:index'
 LOGIN_URL = 'contas:login'
-LOGOUT_REDIRECT_URL = 'contas:login'
+LOGOUT_REDIRECT_URL = 'projetos:index'

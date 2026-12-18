@@ -15,4 +15,25 @@ class ProjetoForm(ModelForm):
                 "titulo", "O titulo não pode ser escrito todo em letras maiusculas."
             )
         return titulo
+    
+class IntegranteForm(forms.ModelForm):
+    class Meta:
+        model = Integrante
+        fields = ['nome', 'matricula']
+class IntegranteFormSet(forms.BaseInlineFormSet):
+    def clean(self):
+        super().clean()
+        if any(self.errors):
+            return
+        integrantes = [form for form in self.forms]
+        if len(integrantes) < 1:
+            raise forms.ValidationError("Necessita de pelomenos 1 intregrante.")
 
+IntegranteFormSetFactory = forms.inlineformset_factory(
+    Projeto,
+    Integrante,
+    form=IntegranteForm,
+    formset=IntegranteFormSet,
+    extra=2,
+    can_delete=True
+)
